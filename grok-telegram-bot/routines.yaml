@@ -5,6 +5,10 @@ defaults:
   timezone: Europe/London
   model: grok-4.7
   days_back: 7
+  # Bots that research the outside world. These get the creators roster added
+  # to their task, and get search switched on when run as /<name> by hand.
+  # Add any new research bot here or it will run blind.
+  research_personas: [scout, trends]
 
 # Handles that exist ON X. Only these can be used with x_search's handle
 # filter — an Instagram or TikTok handle here matches nothing and silently

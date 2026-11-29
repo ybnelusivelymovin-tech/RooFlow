@@ -91,6 +91,28 @@ no stop condition is a bill.
 Every routine's output is also written to `output/<date>_<routine>.md`, which
 is what you paste into your Creators / Hooks / Trend Radar tables.
 
+## Adding a bot
+
+Copy `prompts/_TEMPLATE.md` to `prompts/<name>.md` and fill it in. The
+filename is the command, so keep it lowercase: `hooks.md` gives you `/hooks`.
+Files starting with `_` or `00-` are not loaded as bots.
+
+Nothing else is required — personas are discovered at startup, so restart the
+bot and `/<name>` works. Two optional steps:
+
+- To run it on a clock, add a routine in `routines.yaml` with its `persona`,
+  a `cron`, a `search` list and a `task`. Add `then:` to hand its output to
+  another bot.
+- **If it researches the outside world, add its name to
+  `defaults.research_personas`.** That is what gives it the creators roster
+  and switches search on for `/<name>`. Miss this and the bot runs blind —
+  it will still answer, from training data, which is the failure mode the
+  house rules exist to prevent.
+
+Run a new bot by hand two or three times before scheduling it. If two runs on
+the same input disagree about what belongs in a column, the column is
+underspecified. Fix the prompt, not the output.
+
 ## Writing a good bot prompt
 
 What separates these from "you are a social media expert":
