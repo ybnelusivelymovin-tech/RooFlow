@@ -55,7 +55,9 @@ MODEL = os.getenv("GROK_MODEL", DEFAULTS.get("model", "grok-4.7"))
 client = AsyncOpenAI(api_key=XAI_API_KEY, base_url="https://api.x.ai/v1")
 HOUSE = (HERE / "prompts" / "00-house.md").read_text()
 PERSONAS = {p.stem: p.read_text() for p in (HERE / "prompts").glob("*.md")
-            if not p.stem.startswith("00-")}
+            if not p.stem.startswith(("00-", "_"))}
+# Bots that research: they get the creators roster and search on by default.
+RESEARCH = set(DEFAULTS.get("research_personas") or [])
 
 _calls = {"day": dt.date.today(), "n": 0}
 
@@ -97,7 +99,7 @@ async def ask(persona: str, task: str, search=None, context_text: str = "") -> s
                 "Raise MAX_CALLS_PER_DAY in .env if that is deliberate.")
     instructions = f"{HOUSE}\n\n---\n\n{PERSONAS[persona]}"
     task = task.replace("{days_back}", str(DEFAULTS.get("days_back", 7)))
-    if persona in ("scout", "trends") and CREATORS:
+    if persona in RESEARCH and CREATORS:
         task += (
             "\n\n--- CREATORS WE ALREADY TRACK (handle | platforms | name) ---\n"
             "Most are not on X, so x_search will not see them: look them up by "
@@ -208,7 +210,7 @@ def make_persona_cmd(name: str):
             return
         task = " ".join(c.args).strip() or "Run your standard job for this week."
         await c.bot.send_chat_action(u.effective_chat.id, ChatAction.TYPING)
-        search = ["x", "web"] if name in ("scout", "trends") else []
+        search = ["x_open", "web"] if name in RESEARCH else []
         await send(c.bot, u.effective_chat.id, await ask(name, task, search))
     return handler
 
