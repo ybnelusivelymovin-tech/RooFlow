@@ -9,16 +9,17 @@ defaults:
 # Handles that exist ON X. Only these can be used with x_search's handle
 # filter — an Instagram or TikTok handle here matches nothing and silently
 # narrows the search to zero. Max 20, no @.
-# TRANSCRIBED FROM A SCREENSHOT — verify each one before trusting the output.
+# Only add a handle here once you have opened x.com/<handle> and seen it.
 x_watchlist:
-  - darbyirl            # Darby Pappas — also Instagram, LinkedIn
-  - nanadelrey          # Nana DelRey — also Instagram, TikTok, Substack
-  - alexgoughcooper     # Alex Cooper — X only
+  - alexgoughcooper     # VERIFIED x.com/alexgoughcooper — AI + advertising
 
 # Everyone else we track. NOT usable as an x_search filter; these are passed
 # to SCOUT as context so it knows whose names to look for on the open web.
 # Format: handle | platforms | name
+# Still transcribed from a screenshot and unverified except where noted.
 creators:
+  - darbyirl_           | Instagram          | Darby Pappas (VERIFIED on Instagram; no X profile found)
+  - nanadelrey          | Instagram          | Nana DelRey (cited elsewhere as IG; no X profile found)
   - danimrodriguez      | Instagram          | Dani Rodriguez
   - giutheginger        | Instagram          | giutheginger
   - jfsephp             | Instagram          | Joseph Peterson
